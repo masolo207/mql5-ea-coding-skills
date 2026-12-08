@@ -1,0 +1,173 @@
+{
+  "sources": {
+    "mql5_reference_chm": "MetaTrader 5 MQL5 Reference (local CHM used for authoring; not redistributed)",
+    "mql5_book_chm": "MQL5 Programming for Traders (local CHM used for authoring; not redistributed)",
+    "public_book": "https://www.mql5.com/en/book",
+    "public_reference": "https://www.mql5.com/en/docs"
+  },
+  "reference_top_sections": [
+    {
+      "name": "Language Basics",
+      "local": "basis.htm"
+    },
+    {
+      "name": "Constants, Enumerations and Structures",
+      "local": "constants.htm"
+    },
+    {
+      "name": "MQL5 programs",
+      "local": "runtime.htm"
+    },
+    {
+      "name": "Predefined Variables",
+      "local": "predefined.htm"
+    },
+    {
+      "name": "Common Functions",
+      "local": "common.htm"
+    },
+    {
+      "name": "Array Functions",
+      "local": "array.htm"
+    },
+    {
+      "name": "Matrix and Vector Methods",
+      "local": "matrix.htm"
+    },
+    {
+      "name": "Conversion Functions",
+      "local": "convert.htm"
+    },
+    {
+      "name": "Math Functions",
+      "local": "math.htm"
+    },
+    {
+      "name": "String Functions",
+      "local": "strings.htm"
+    },
+    {
+      "name": "Date and Time",
+      "local": "dateandtime.htm"
+    },
+    {
+      "name": "Account Information",
+      "local": "account.htm"
+    },
+    {
+      "name": "Checkup",
+      "local": "check.htm"
+    },
+    {
+      "name": "Event Handling",
+      "local": "event_handlers.htm"
+    },
+    {
+      "name": "Market Info",
+      "local": "marketinformation.htm"
+    },
+    {
+      "name": "Economic Calendar",
+      "local": "calendar.htm"
+    },
+    {
+      "name": "Timeseries and Indicators Access",
+      "local": "series.htm"
+    },
+    {
+      "name": "Custom Symbols",
+      "local": "customsymbols.htm"
+    },
+    {
+      "name": "Chart Operations",
+      "local": "chart_operations.htm"
+    },
+    {
+      "name": "Trade Functions",
+      "local": "trading.htm"
+    },
+    {
+      "name": "Trade Signals",
+      "local": "signals.htm"
+    },
+    {
+      "name": "Network Functions",
+      "local": "network.htm"
+    },
+    {
+      "name": "Global Variables of the Terminal",
+      "local": "globals.htm"
+    },
+    {
+      "name": "File Functions",
+      "local": "files.htm"
+    },
+    {
+      "name": "Custom Indicators",
+      "local": "customind.htm"
+    },
+    {
+      "name": "Object Functions",
+      "local": "objects.htm"
+    },
+    {
+      "name": "Technical Indicators",
+      "local": "indicators.htm"
+    },
+    {
+      "name": "Working with Optimization Results",
+      "local": "optimization_frames.htm"
+    },
+    {
+      "name": "Working with Events",
+      "local": "eventfunctions.htm"
+    },
+    {
+      "name": "Working with OpenCL",
+      "local": "opencl.htm"
+    },
+    {
+      "name": "Working with databases",
+      "local": "database.htm"
+    },
+    {
+      "name": "Working with DirectX",
+      "local": "directx.htm"
+    },
+    {
+      "name": "Python Integration",
+      "local": "python_metatrader5.htm"
+    },
+    {
+      "name": "ONNX models",
+      "local": "onnx.htm"
+    },
+    {
+      "name": "Standard Library",
+      "local": "standardlibrary.htm"
+    },
+    {
+      "name": "Moving from MQL4",
+      "local": "migration.htm"
+    },
+    {
+      "name": "List of MQL5 Functions",
+      "local": "function_indices.htm"
+    },
+    {
+      "name": "List of MQL5 Constants",
+      "local": "constant_indices.htm"
+    }
+  ],
+  "book_html_count": 581,
+  "book_by_part": {
+    "other": 9,
+    "1": 12,
+    "2": 78,
+    "3": 42,
+    "4": 110,
+    "5": 130,
+    "6": 100,
+    "7": 100
+  }
+}
