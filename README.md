@@ -1,64 +1,47 @@
-# MQL5 EA Coding Skills
+# MQL5 EA Engineering Skills
 
-A focused collection of **Cursor Agent skills** for writing **MetaTrader 5 Expert Advisors (`.mq5`) at senior / expert level**.
+**45 focused Agent Skills for developing, auditing, debugging, optimizing and validating MetaTrader 5 Expert Advisors.** For existing EAs as well as new trading ideas. Not a trading strategy collection, runtime library, or promise of profitability.
 
-These skills are **not** language basics (types, loops, `if`). They cover the hard parts of real EA work: trade request lifecycle, retcodes, hedging vs netting, async transactions, indicator sync, tester constraints, Standard Library trade classes, ONNX, networking, and more.
+## Start here
 
-## Contents
-
-| Path | What |
+| Your task | Start with |
 |---|---|
-| [`skills/`](./skills/) | 31 Cursor skills (`*/SKILL.md`) |
-| [`docs/mql5-skill-set-proposal.md`](./docs/mql5-skill-set-proposal.md) | Original skill-set proposal (DE) |
-| [`docs/mql5-reference-skill-upgrade.md`](./docs/mql5-reference-skill-upgrade.md) | Reference-CHM upgrade notes (DE) |
-| [`docs/source-map.json`](./docs/source-map.json) | High-level map of book/reference sections used |
+| Audit an existing EA | [EA code audit](skills/ea-code-audit/SKILL.md) |
+| Fix a bug without changing strategy | [Minimal implementation](skills/minimal-implementation/SKILL.md), [unit testing](skills/ea-unit-testing/SKILL.md) |
+| Speed up tester or live execution | [Performance profiling](skills/ea-performance-profiling/SKILL.md) |
+| Different broker results | [Broker compatibility](skills/broker-feed-compatibility/SKILL.md), [live parity](skills/backtest-live-parity/SKILL.md) |
+| Implement a trading idea faithfully | [Strategy fidelity](skills/strategy-source-fidelity/SKILL.md), [causality](skills/lookahead-bias-prevention/SKILL.md) |
+| Optimize parameters robustly | [Overfitting](skills/backtest-overfitting-prevention/SKILL.md), [walk-forward](skills/walk-forward-validation/SKILL.md) |
 
-## Skill list (31)
+See [all 45 skills](skills/README.md) and [task workflows](docs/workflows.md). The original 31 technical skills retain their paths.
 
-See [`skills/README.md`](./skills/README.md) for waves, study order, and changelog.
+## Install / use
 
-### Trade core
-- `trade-ordersend-lifecycle` · `order-deal-position-model` · `execution-filling-partial-closes`
-- `hedging-vs-netting` · `ontradetransaction-async` · `trade-error-handling-requotes`
-- `trade-permission-guards` · `pending-orders-modify-expire` · `position-sltp-trailing` · `history-deals-orders`
+Clone the repository or download it. Copy selected folders from skills/ into your agent's configured skills directory (for example .agents/skills/ where supported, .cursor/skills/ for Cursor or .claude/skills/ for Claude Code; check your client version). Alternatively instruct the agent to read the relevant SKILL.md directly. The layout follows the [Agent Skills specification](https://agentskills.io/specification); automatic discovery depends on the client. Copying skills does not grant tool permissions. No external runtime dependencies are added to compiled EAs.
 
-### Data & signals
-- `icustom-copybuffer-sync` · `multi-timeframe-indicators` · `multi-symbol-ea`
-- `timeseries-ticks-copy` · `market-depth-dom`
+Example: "Use ea-code-audit and minimal-implementation. Inspect my EA, preserve the strategy and inputs, fix only reproduced defects, and report actual compilation/test results."
 
-### Runtime / tester
-- `ea-events-timers-lifecycle` · `mql5-program-threading-model`
-- `tester-constraints-optimization` · `optimization-frames-api`
+## Repository layout
 
-### Architecture & Standard Library
-- `oop-ea-architecture` · `ctrade-standard-library` · `cexpert-strategy-modules`
+- skills/ — portable skill folders, each with SKILL.md
+- docs/ — workflow routing, research provenance and implementation plan
+- evals/ — adversarial cases and evaluation protocol
+- scripts/ — optional Python 3 standard-library development utilities
+- tests/ — tests for repository utilities
+- AGENTS.md — concise engineering guardrails
 
-### Integrations
-- `webrequest-network-ea` · `socket-tls-networking` · `sqlite-ea-persistence`
-- `economic-calendar-news-ea` · `onnx-ml-in-ea` · `dll-ex5-libraries`
-- `chart-objects-ea-ui` · `chart-events-custom-ipc` · `symbol-sessions-margin-tradeperm`
+## Quality and evidence
 
-## How to use with Cursor
+Skills specify concrete contracts, failure modes, edge cases and acceptance criteria. Repository validation checks layout and evaluation coverage. It does not certify MQL5 compilation, broker execution, strategy profit or agent compliance.
 
-1. Copy one or more folders from `skills/<name>/` into your Cursor skills location (project or user skills), **or** point your agent at this repo.
-2. Each `SKILL.md` has YAML `name` + `description` so agents can select them when relevant.
-3. Prefer the **senior study order** in `skills/README.md` when teaching an agent a full EA stack.
+Run:
+```sh
+python scripts/validate_repo.py
+python -m unittest discover -s tests -v
+```
 
-## Sources & attribution
+[Research map](docs/research-map.md) links primary MetaQuotes documentation and statistical literature. [Evaluation protocol](evals/README.md) describes how to measure skill effectiveness; no model evaluation results are claimed.
 
-Skills were authored using:
+## Sources and license
 
-- *MQL5 Programming for Traders* (book CHM / [mql5.com/en/book](https://www.mql5.com/en/book))
-- *MQL5 Reference* (reference CHM / [mql5.com/en/docs](https://www.mql5.com/en/docs))
-
-**This repository does not redistribute MetaQuotes CHM/HTML help files.** Skills cite chapter/HTML names and public URLs; wording is original guidance for agents.
-
-## License
-
-Skill text and docs in this repository: [MIT](./LICENSE).
-
-MetaQuotes, MetaTrader, and MQL5 are trademarks of their respective owners. Refer to MetaQuotes documentation under their terms.
-
-## Disclaimer
-
-Trading involves risk. These materials are for software-engineering assistance only—not financial advice.
+Original guidance draws on [MQL5 Programming for Traders](https://www.mql5.com/en/book), [MQL5 Reference](https://www.mql5.com/en/docs), MetaTrader Help and cited specialist literature. No MetaQuotes manual files are redistributed. MIT license for repository content; MetaQuotes marks belong to their owners. Trading involves risk; these materials are software-engineering guidance.

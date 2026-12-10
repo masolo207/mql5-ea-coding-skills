@@ -15,7 +15,7 @@ description: >-
 | MQL runtime | `GetLastError` / `_LastError` | bad handle, array OOB, file IO |
 | Trade server | `MqlTradeResult.retcode` / check retcode | requote, no money, invalid stops |
 
-Always `ResetLastError` around non-trade calls when you need clean diagnostics. For trades, **retcode is authoritative**.
+Always `ResetLastError` around non-trade calls when you need clean diagnostics. For trades, inspect the boolean, runtime error, check/result retcode and actual server/account state; a return code is not proof of exposure.
 
 ## Success-ish retcodes
 
@@ -23,11 +23,12 @@ Always `ResetLastError` around non-trade calls when you need clean diagnostics. 
 - `TRADE_RETCODE_DONE` (10009) — request completed
 - `TRADE_RETCODE_DONE_PARTIAL` (10010) — partial completion → **reconcile volume**
 
-## Transient → bounded retry (re-read prices, backoff, cap N)
+## Retry only after resolving the prior intent
 
-- `REQUOTE` (10004), `PRICE_CHANGED` (10020), `PRICE_OFF` (10021)
-- `TIMEOUT` (10012), `CONNECTION` (10031), `LOCKED` (10028)
-- Sometimes `TOO_MANY_REQUESTS` (10024) → **slow down hard**, do not spin
+- `REQUOTE` (10004), `PRICE_CHANGED` (10020), `PRICE_OFF` (10021): if the prior request is confirmed not executed, refresh quote, revalidate signal and constraints, and use bounded backoff.
+- `TIMEOUT` (10012), `CONNECTION` (10031), `LOCKED` (10028), missing/ambiguous result: retain an unresolved intent; do not resend until reconciliation establishes its outcome. Reconcile active orders, deals and positions with symbol/magic and known identifiers. A timeout alone does not establish zero exposure at the client.
+- `TOO_MANY_REQUESTS` (10024): throttle, reconcile, then retry only if safe. Never spin in an event handler.
+- If reconciliation cannot establish outcome, block duplicate/new exposure for the affected intent and surface the unresolved state; never clear pending state solely on elapsed time.
 
 ## Hard abort / fix request (do not blind-retry)
 
@@ -50,12 +51,15 @@ Always `ResetLastError` around non-trade calls when you need clean diagnostics. 
 ```text
 retcode = result.retcode
 if success_family: mark ACCEPTED → await/reconcile
-elif transient: refresh tick → rebuild request → retry <= N
+elif confirmed_nonexecution and retryable and signal_still_valid: bounded retry
+elif ambiguous: keep reservation → reconcile → no resend until resolved
 elif invalid_request_family: log fields → fix generator → no retry
-elif permission/limit/fifo: disable entries → alert → flatten-only mode
+elif permission/limit/fifo: block affected entries → alert; no unauthorized flatten
 else: reconcile portfolio before any resend (avoid duplicate exposure)
 ```
 
 ## Reference sources
 
 `enum_trade_return_codes.htm`, `errorcodes.htm`, `getlasterror.htm`, `ordersend.htm`, `tradepermission.htm`
+
+Primary references: https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes and https://www.mql5.com/en/docs/trading/ordersend . Regression: simulate timeout followed by a late fill; no second order may be issued while the first outcome is unknown.

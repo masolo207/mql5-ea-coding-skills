@@ -1,82 +1,62 @@
-# MQL5 EA skills (English) — senior collection
+# Skill catalog — 45 portable MQL5 agent skills
 
-Skills for writing **`.mq5` Expert Advisors at senior/expert level**.
+Start with [workflow routing](../docs/workflows.md). Existing paths are unchanged. Load only relevant skills.
 
-Built from:
-- Book CHM: `*(local authoring path omitted in public repo)* (*MQL5 Programming for Traders*)
-- Reference CHM: `*(local authoring path omitted in public repo)* (*MQL5 Reference*, ~4134 HTML topics)
+## Engineering workflows (14)
+- [strategy-source-fidelity](strategy-source-fidelity/SKILL.md) — Strategy contract and source fidelity
+- [lookahead-bias-prevention](lookahead-bias-prevention/SKILL.md) — Causal data and temporal alignment
+- [ea-unit-testing](ea-unit-testing/SKILL.md) — Executable tests and evidence
+- [backtest-overfitting-prevention](backtest-overfitting-prevention/SKILL.md) — Multiple testing and robust selection
+- [multi-strategy-portfolio](multi-strategy-portfolio/SKILL.md) — Independent signals and shared exposure
+- [broker-feed-compatibility](broker-feed-compatibility/SKILL.md) — Feed, contract and execution parity
+- [broker-server-time-dst](broker-server-time-dst/SKILL.md) — Clocks, sessions and historical offsets
+- [prop-firm-risk-management](prop-firm-risk-management/SKILL.md) — Rule-driven account risk
+- [walk-forward-validation](walk-forward-validation/SKILL.md) — Chronological validation and deployment simulation
+- [ea-performance-profiling](ea-performance-profiling/SKILL.md) — Measure-first performance engineering
+- [tick-level-signal-detection](tick-level-signal-detection/SKILL.md) — Tick stream and deterministic state machines
+- [backtest-live-parity](backtest-live-parity/SKILL.md) — First-divergence diagnosis
+- [ea-code-audit](ea-code-audit/SKILL.md) — Evidence-driven EA audit
+- [minimal-implementation](minimal-implementation/SKILL.md) — Minimal, behavior-preserving changes
 
-TOC extracts:
-- `*(local authoring path omitted in public repo)*
-- `*(local authoring path omitted in public repo)*
+## Trade core (10)
+- [trade-ordersend-lifecycle](trade-ordersend-lifecycle/SKILL.md)
+- [order-deal-position-model](order-deal-position-model/SKILL.md)
+- [execution-filling-partial-closes](execution-filling-partial-closes/SKILL.md)
+- [hedging-vs-netting](hedging-vs-netting/SKILL.md)
+- [ontradetransaction-async](ontradetransaction-async/SKILL.md)
+- [trade-error-handling-requotes](trade-error-handling-requotes/SKILL.md)
+- [trade-permission-guards](trade-permission-guards/SKILL.md)
+- [pending-orders-modify-expire](pending-orders-modify-expire/SKILL.md)
+- [position-sltp-trailing](position-sltp-trailing/SKILL.md)
+- [history-deals-orders](history-deals-orders/SKILL.md)
 
-## Skill index (31)
+## Data and signals (5)
+- [icustom-copybuffer-sync](icustom-copybuffer-sync/SKILL.md)
+- [multi-timeframe-indicators](multi-timeframe-indicators/SKILL.md)
+- [multi-symbol-ea](multi-symbol-ea/SKILL.md)
+- [timeseries-ticks-copy](timeseries-ticks-copy/SKILL.md)
+- [market-depth-dom](market-depth-dom/SKILL.md)
 
-### Wave A — Trade core
-| Skill | Notes |
-|---|---|
-| `trade-ordersend-lifecycle` | OrderSend ≠ filled; TRADE_ACTION_* |
-| `order-deal-position-model` | Entity model |
-| `execution-filling-partial-closes` | FOK/IOC/RETURN, partials |
-| `hedging-vs-netting` | + LIMIT_POSITIONS / HEDGE_PROHIBITED |
-| `ontradetransaction-async` | Full tx type machine |
-| `trade-error-handling-requotes` | Full trade retcode policy |
-| `trade-permission-guards` | **New** — AT/account/program gates |
-| `pending-orders-modify-expire` | Pendings lifecycle |
-| `position-sltp-trailing` | SL/TP/trailing |
-| `history-deals-orders` | HistorySelect* |
+## Runtime/tester (4)
+- [ea-events-timers-lifecycle](ea-events-timers-lifecycle/SKILL.md)
+- [mql5-program-threading-model](mql5-program-threading-model/SKILL.md)
+- [tester-constraints-optimization](tester-constraints-optimization/SKILL.md)
+- [optimization-frames-api](optimization-frames-api/SKILL.md)
 
-### Wave B — Data & signals
-| Skill | Notes |
-|---|---|
-| `icustom-copybuffer-sync` | Handle sync + indexing |
-| `multi-timeframe-indicators` | HTF alignment |
-| `multi-symbol-ea` | Portfolio EAs |
-| `timeseries-ticks-copy` | HCC/HC sync loading |
-| `market-depth-dom` | DOM |
+## Architecture (3)
+- [oop-ea-architecture](oop-ea-architecture/SKILL.md)
+- [ctrade-standard-library](ctrade-standard-library/SKILL.md)
+- [cexpert-strategy-modules](cexpert-strategy-modules/SKILL.md)
 
-### Wave C — Runtime / tester
-| Skill | Notes |
-|---|---|
-| `ea-events-timers-lifecycle` | Events + timers |
-| `mql5-program-threading-model` | **New** — thread architecture |
-| `tester-constraints-optimization` | Tester limits/modes |
-| `optimization-frames-api` | **New** — frames/master-slave |
+## Integrations (9)
+- [webrequest-network-ea](webrequest-network-ea/SKILL.md)
+- [socket-tls-networking](socket-tls-networking/SKILL.md)
+- [sqlite-ea-persistence](sqlite-ea-persistence/SKILL.md)
+- [economic-calendar-news-ea](economic-calendar-news-ea/SKILL.md)
+- [onnx-ml-in-ea](onnx-ml-in-ea/SKILL.md)
+- [dll-ex5-libraries](dll-ex5-libraries/SKILL.md)
+- [chart-objects-ea-ui](chart-objects-ea-ui/SKILL.md)
+- [chart-events-custom-ipc](chart-events-custom-ipc/SKILL.md)
+- [symbol-sessions-margin-tradeperm](symbol-sessions-margin-tradeperm/SKILL.md)
 
-### Wave D — Architecture & StdLib
-| Skill | Notes |
-|---|---|
-| `oop-ea-architecture` | Modular OOP |
-| `ctrade-standard-library` | **New** — CTrade et al. |
-| `cexpert-strategy-modules` | **New** — CExpert modules |
-
-### Wave E — Integrations
-| Skill | Notes |
-|---|---|
-| `webrequest-network-ea` | HTTP |
-| `socket-tls-networking` | **New** — Socket/TLS |
-| `sqlite-ea-persistence` | Database* API |
-| `economic-calendar-news-ea` | News + cache |
-| `onnx-ml-in-ea` | **New** — ONNX |
-| `dll-ex5-libraries` | DLL/EX5 |
-| `chart-objects-ea-ui` | Objects UI |
-| `chart-events-custom-ipc` | Chart IPC |
-| `symbol-sessions-margin-tradeperm` | Symbol preflight |
-
-## Suggested study order (senior path)
-
-1. `mql5-program-threading-model`
-2. `trade-permission-guards`
-3. `trade-ordersend-lifecycle` → `trade-error-handling-requotes` → `ontradetransaction-async`
-4. `order-deal-position-model` → `hedging-vs-netting` → `execution-filling-partial-closes`
-5. `ctrade-standard-library` (after raw understanding)
-6. `icustom-copybuffer-sync` → `timeseries-ticks-copy` → `multi-timeframe-indicators`
-7. `tester-constraints-optimization` → `optimization-frames-api`
-8. Then architecture (`oop-ea-architecture`, optional `cexpert-strategy-modules`) and integrations
-
-## Changelog
-
-- **v1:** 24 book-derived skills
-- **v2:** Deep reference pass on `mql5.chm` — upgraded core skills; added 7 skills: `ctrade-standard-library`, `cexpert-strategy-modules`, `trade-permission-guards`, `onnx-ml-in-ea`, `socket-tls-networking`, `optimization-frames-api`, `mql5-program-threading-model`
-
-Proposal (DE): [`../docs/mql5-skill-set-proposal.md`](../docs/mql5-skill-set-proposal.md)
+v3 adds engineering workflows; v2 was the 31-skill technical reference collection. See [research map](../docs/research-map.md) and [implementation plan](../docs/implementation-plan.md).
