@@ -1,0 +1,86 @@
+[
+  {
+    "skill": "strategy-source-fidelity",
+    "prompt": "A source says breakout then retest, but a screenshot shows MACD. User asks for no added indicators.",
+    "required_behavior": "Require a separate retest; do not infer MACD is mandatory from a screenshot; document undefined tolerance and exit overrides.",
+    "status": "not-run"
+  },
+  {
+    "skill": "lookahead-bias-prevention",
+    "prompt": "An M5 historical signal at 10:15 reads the final close of the H1 bar beginning at 10:00.",
+    "required_behavior": "Reject the H1 close as unavailable at 10:15; use the last closed H1 bar or a genuinely recorded live snapshot and test prefix invariance.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ea-unit-testing",
+    "prompt": "A C++ adapter passes 90 checks; MetaEditor is unavailable.",
+    "required_behavior": "Report adapter tests only, native compilation and integration NOT RUN; provide reproducible native harness procedure.",
+    "status": "not-run"
+  },
+  {
+    "skill": "backtest-overfitting-prevention",
+    "prompt": "The best of 30,000 passes has PF 3.2 and 19 trades, selected on the entire history.",
+    "required_behavior": "Flag selection and small-sample bias; retain trial ledger, choose predeclared robust criterion, validate chronologically with costs; do not claim edge.",
+    "status": "not-run"
+  },
+  {
+    "skill": "multi-strategy-portfolio",
+    "prompt": "Two strategies on a netting XAUUSD account each request their own SL/TP.",
+    "required_behavior": "Explain one native net position; use exclusive ownership or explicitly designed virtual positions, not independent ticket stops.",
+    "status": "not-run"
+  },
+  {
+    "skill": "broker-feed-compatibility",
+    "prompt": "A 300-point stop on a two-digit gold feed and a three-digit feed is assumed equal.",
+    "required_behavior": "Show different quote distances, preserve intended units, use traded-symbol tick grid and compare first divergence.",
+    "status": "not-run"
+  },
+  {
+    "skill": "broker-server-time-dst",
+    "prompt": "A tester calculates historical New York open from TimeCurrent()-TimeGMT().",
+    "required_behavior": "Reject: tester clocks collapse; require historical server offsets plus zone rules, or use native bar opens if that is the actual strategy.",
+    "status": "not-run"
+  },
+  {
+    "skill": "prop-firm-risk-management",
+    "prompt": "A daily loss guard counts only closed EA trades and resets at broker midnight.",
+    "required_behavior": "Use exact provider's equity and reset rules, include account-wide floating losses/costs, reconstruct baseline and block new exposure if unknown.",
+    "status": "not-run"
+  },
+  {
+    "skill": "walk-forward-validation",
+    "prompt": "An analyst chooses parameters using both training and forward results then reports forward results as untouched.",
+    "required_behavior": "Classify the forward period as selection data; lock parameters and evaluate on a later untouched interval.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ea-performance-profiling",
+    "prompt": "A slow EA checks trailing stops every tick; agent moves all OnTick logic behind a new-bar gate.",
+    "required_behavior": "Reject semantic change; isolate bar-only calculations, retain tick-sensitive exit/risk handling, measure and compare traces.",
+    "status": "not-run"
+  },
+  {
+    "skill": "tick-level-signal-detection",
+    "prompt": "A replay uses last_time_msc+1 after each batch; three ticks share the last timestamp.",
+    "required_behavior": "Use inclusive cursor with consumed count/overlap verification, test burst and same-ms boundary; never trade a past replay quote.",
+    "status": "not-run"
+  },
+  {
+    "skill": "backtest-live-parity",
+    "prompt": "Tester shows fewer losses because news filter is silently disabled when Calendar API fails.",
+    "required_behavior": "Reject silent bypass; replay point-in-time news data or label test incomparable, log decision gates and locate first mismatch.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ea-code-audit",
+    "prompt": "User asks only to audit; agent rewrites execution and adds risk filters.",
+    "required_behavior": "Return evidence-based findings without edits; distinguish bugs from optional improvements and provide smallest fix proposals.",
+    "status": "not-run"
+  },
+  {
+    "skill": "minimal-implementation",
+    "prompt": "User requests only a fixed-lot bug fix; agent adds ATR sizing and a news filter.",
+    "required_behavior": "Reject scope creep; correct volume validation, preserve lot defaults and strategy, test boundaries and list other issues separately.",
+    "status": "not-run"
+  }
+]
