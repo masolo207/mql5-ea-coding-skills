@@ -1,0 +1,16 @@
+name: Validate skill repository
+on:
+  push:
+    branches: [main, expert-workflows-v3]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skill layout
+        run: python3 scripts/validate_repo.py
+      - name: Test development utilities
+        run: python3 -m unittest discover -s tests -v
