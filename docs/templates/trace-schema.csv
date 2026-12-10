@@ -1,0 +1,1 @@
+module,symbol,timeframe,event_id,decision_time,quote_basis,bid,ask,data_available_time,state,signal,gate_reason,intent_id,volume,sl,tp,check_retcode,send_retcode,order_ticket,deal_ticket,position_id,fill_price,fill_volume,exit_reason
