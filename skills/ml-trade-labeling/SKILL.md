@@ -17,6 +17,9 @@ Separate base direction from ML permission. Specify hypothetical entry (first el
 - Actual trades: aggregate entry/exit/partial deals using position identity and ownership, entry/exit types, net costs; label once when defined position/trade completes, not each DEAL_ADD. Handle netting reversals explicitly. Retain original feature snapshot and prediction; deduplicate after restart. Separate actual-trade-only feedback from all-candidate shadow feedback: selection bias is expected otherwise.
 - Store sample_id, decision/entry/end/available timestamps, side, quote basis, risk0, outcome class, net_R, MFE/MAE, cost, provenance and invalid/censored reason. Split chronologically with full outcome intervals; purge labels crossing train/evaluation boundaries.
 
+## Causal path example
+For a hypothetical buy at ask 100.2, planned bid-side stop 99.2 and target 102.2, R0=1.0 in quote units before costs. Bid sequence [100.0,99.1,102.4] hits SL first; later target cannot turn it into a win. Gap stop execution at 99.1 gives -1.1R before costs under that simulated fill policy. If time exits use next executable quote rather than fictitious candle-close fill. If using a fixed horizon for all candidates, track excursion independently of stopped-trade outcome. Store entry/exit tick provenance and separate hypothetical path labels from actual deal accounting.
+
 ## Acceptance
 Provide label definition and replay fixtures: TP first, SL first, both touched in one bar, time expiry, gap through stop, short ask exit, partial closes, rejected signal, missing ticks, unresolved future label. Report counts and ambiguity policy. Validate sample maturity and prefix invariance; no invented fill evidence.
 

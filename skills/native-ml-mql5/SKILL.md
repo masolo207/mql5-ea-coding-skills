@@ -18,6 +18,9 @@ Define prediction time, candidate universe, target, horizon, cost/quote basis, f
 - ML_DISABLED must reproduce baseline trade decisions; OBSERVE predicts/logs without affecting trade decisions; FILTER may veto new entries only. Explicit authorization is required for adaptive stops, sizing or new directions. No ML bypass of deterministic risk/ownership/broker checks. Missing data, stale or invalid model: documented gate policy (block entries or explicitly approved baseline fallback), still manage open risk.
 - No synchronous long training in a hot event. Budget runtime, defer fitting until series ready; timers share EA thread. Seed reproducibly, bound iterations and memory, avoid shared test files. See rolling-window, tester integration and existing execution/causality skills.
 
+## API verification checklist
+For a native matrix implementation, first build a tiny script with known shapes: X.MatMul(w) yields one score per sample; Activation/Derivative write to an output object and report success; LossGradient returns a gradient object with respect to the prediction, not the weights. Inspect return types of each API, check numerical fixtures and never treat a returned matrix as a bool. Use ordinary arrays when the matrix method is unavailable in the user's build. Define learner reset, deterministic seed and score provenance in the .set or manifest. Do not select a model by the number of available algorithms; measure its incremental utility.
+
 ## Acceptance
 Document model/label contract, backend and exact API signatures, data shape and memory budget, model lifecycle and fallback, baseline parity, and native compile/test status. Test missing history, feature mismatch, NaN, insufficient labels, seed repeatability, disabled/observe parity and failed-fit rollback.
 

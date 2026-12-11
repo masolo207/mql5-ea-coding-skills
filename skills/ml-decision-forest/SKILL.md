@@ -15,6 +15,9 @@ Set tree count, per-tree sample policy, feature subsampling, depth/leaf controls
 Schedule fit outside tick-sensitive execution work; timer does not run in parallel with EA tick processing. No training on every tick. Use fixed window, expired labels, model version/scaler, and explicit cutoff. Persist only supported serialization or deterministic rebuild, with version/checksums; never copy raw object memory. If prediction fails block new entry or authorized baseline fallback, never bypass other gates.
 Compare with logistic/KNN and constant baseline with identical candidate/label data; tune tree settings inside training/validation, not on final test. Inspect feature importance cautiously (correlated features, instability); importance is not causality. Report model complexity, train/predict duration and utility after costs.
 
+## Concrete documented API discovery
+Part 15 shows CDecisionForestBuilder, CDecisionForest, CDFReport and CMatrixDouble. The static facade is CDForest; relevant published method names are DFBuilderCreate, DFBuilderSetDataset, DFBuilderSetRndVarsAuto, DFBuilderSetSubsampleRatio, DFBuilderSetSeed and DFBuilderBuildRandomForest. Treat them as discovery anchors, not a version-independent code template. Inspect declarations for class count vs regression encoding, row/column conventions, return/status and report members; the community example returns true after build, which is not sufficient proof of valid model. Use a compile probe and a separable synthetic dataset to verify predicted output dimensions and class order before integrating. Do not use permutation importance as a feature-selection criterion on final data.
+
 ## Acceptance
 Test installed-header compile probe, class mapping on separable fixture, single-class or sparse class data, wrong shape, reproducible seed (or explicit nondeterminism), fit failure, old snapshot expiry and chronological replay. Native execution NOT RUN if no MetaEditor.
 

@@ -18,6 +18,9 @@ Specify whether N means last N completed bars, last N candidate signals or last 
 - On missing data defer or reject explicitly. On restart rebuild deterministic window from available history or restore versioned state + unresolved queue and verify cutoff/hash; never import a future-trained snapshot into tester. Persist last resolved sample key and handle missed bars without retroactive trades. Isolate pass/account/symbol/strategy/config.
 - Require minimum matured sample count and class support; if invalid, choose documented no-new-risk or approved baseline fallback. Keep counts of candidate, mature, invalid, expired and pending.
 
+## Boundary fixture and catch-up
+Example with chronological completed bar IDs 100..109, N=5, H=2: candidate universe 105..109; full subsequent-bar labels mature for IDs 105..107, 108..109 pending. After bar 110 closes the window is 106..110, matured IDs 106..108, 105 evicted. Verify with gaps in bar timestamps, without renumbering by wall-clock time. An early barrier exit can mature sooner only if the target contract allows it and its actual availability is known. A full-horizon MFE/MAE target cannot mature early merely because SL/TP was touched. After multiple missed bars replay matured rows and schedule a new fit once; do not generate stale live orders.
+
 ## Acceptance
 Produce a timeline and window definition; trace training cutoff, eligible sample IDs, scaler fit interval and model version for every fit. Test H=12 boundary, oldest eviction, zero/multiple candidates, exact retrain cadence, partial history, restart, timestamp ties, and prefix invariance (alter all data after t, outputs through t unchanged). Compare incremental dataset against full rebuild.
 

@@ -158,6 +158,7 @@ See [native ML source review](native-ml-source-review.md) for source roles and l
 
 ### ml-model-drift-retraining
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC11220237/
+- https://doi.org/10.1145/2523813
 - https://www.mql5.com/en/articles/23700
 - https://www.mql5.com/en/articles/24161
 - https://www.mql5.com/en/docs/runtime/testing

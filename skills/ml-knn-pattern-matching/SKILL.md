@@ -17,6 +17,9 @@ Reject if too few eligible rows, insufficient unique support, excessive nearest/
 - For small N and D limit features, consider side-aligned pooling and time-distance constraints if validated. Do not count duplicate/overlapping candles as independent evidence; evaluate blocked periods and neighbor reuse. A low neighbor distance does not guarantee success.
 - Keep output observational or gate authorized entries only. No retrospective execution; log score, support and reason. Cache rows, do not rescan all history every tick.
 
+## Efficient deterministic reference algorithm
+Pseudocode: validate query and fit version; scan retained sample rows; compute finite weighted distance; insert (distance, stable ID, target) into bounded sorted top-k buffer; apply distance/support gates; compute normalized vote/mean and diagnostics. If using all exact matches, scan separately or retain all distance-zero IDs even beyond k; explicitly report effective sample count and conflict. Prefer deterministic scan over approximate nearest-neighbor search until measured. Complexity O(ND+Nk) with bounded insertion list, O(ND+N log k) with heap. Test against full sort on same fixture and tie order. CandleCode's ZigZag-based database is not directly causal at pivot time; only use confirmed information or independent causal candidate detection.
+
 ## Acceptance
 Fixture x=[0,1,3], y=[0,1,1], query=1.2, k=2, uniform unscaled Euclidean gives IDs for 1 and 0, vote 0.5. Test exact duplicates/conflicting labels, ties, k>N, expired row, constant feature, distance rejection, finite values, long/short symmetry and brute-force equivalence. Report chronological baseline, coverage, cost-adjusted utility and actual native test status.
 

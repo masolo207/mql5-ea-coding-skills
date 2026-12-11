@@ -15,6 +15,9 @@ For multiple targets fit separate columns/models or verified multi-output solve;
 Rebuild on eligible rolling rows at scheduled cutoff; fit preprocessing only on those rows. Check N, D, missing/nonfinite, constant columns, collinearity and residual magnitude. Freeze weights/scaler and version. If using recursive least squares/forgetting, define forgetting factor, covariance stabilization and window semantics; it is not exact last-N without explicit downdate or rebuild. Monitor finite residuals and numerical condition; retain previous valid snapshot only within authorized staleness limit.
 Compare to train mean/median and classical target/stop policy. Evaluate MAE/RMSE and out-of-time return ranking; use pinball loss and empirical coverage for quantiles. If using expected R for gating, account for costs and compare coverage and incremental utility; avoid optimization on final period.
 
+## Solver probe
+Official reference documents vector result from matrix.LstSq(vector b). Its exact-solution example is not a test of inconsistent least-squares behavior. Before using it for augmented ridge, verify on a deliberately inconsistent design (A=[1;1], b=[1;3], least-squares coefficient 2) and the ridge fixture below; if unsupported or invalid, use verified QR/SVD/ALGLIB instead. Validate residual optimality X^T(Xw-y)+N*lambda*w≈0 for centered data, not exact equality of predictions to targets. Use scaled tolerances; do not require residual zero for noisy data.
+
 ## Acceptance
 For centered X=[-1,1], y=[-2,2], lambda=1 under mean-loss convention, ridge slope=1 and intercept=0. Test lambda=0, duplicate columns, N<D, constant target, invalid scale, extreme values and deterministic fit. Check result against independently derived solution; report native compile/test status.
 

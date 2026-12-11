@@ -19,3 +19,8 @@ Authoring date: 2026-12-11. Scope: original engineering guidance synthesized fro
 | ml-strategy-tester-integration | Official tester, tick and time docs. Separate modeled/real tick coverage, pass isolation and wall/simulated clocks; no timer-as-thread assumption. |
 
 Detailed URLs are in each SKILL.md and research-map.md. The community article attachments and installed ALGLIB headers have not been independently compiled or executed for this revision; signatures are deliberately verified by consuming agents against their installed build. The source review is static; all authored evals remain not-run. Test fixtures in the skills specify expected values, not observed outcomes.
+
+## Second-pass corrections
+Re-read the stored skills and cross-checked the official matrix API prototypes (including LstSq, Derivative and LossGradient), forest builder example, embedded MLP retrain, native KNN/ridge/K-means examples, CandleCode pivot selection and online SGD feedback. Added concrete math and timing fixtures to all applicable skills, native forest API discovery anchors, solver inconsistency probe, explicit delayed-gradient semantics, shadow quote path, model snapshot publication and trace contracts. The drift survey's full-text endpoint returned a browser challenge on re-open; added the independently indexed Gama et al. DOI instead of claiming full-text review. The community sample code is not redistributed.
+
+The repository also contains original host-language checks for selected documented arithmetic and timeline fixtures. These verify the expected numbers and conceptual invariants only; they do not compile or exercise production MQL5, and do not establish trading efficacy.
