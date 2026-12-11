@@ -14,6 +14,13 @@ Load the starting skills, then domain skills only for mechanisms actually touche
 | Tick-level EA | tick-level-signal-detection, lookahead-bias-prevention | timeseries-ticks-copy, trade-ordersend-lifecycle |
 | Prop-firm safeguards | prop-firm-risk-management, broker-server-time-dst | history-deals-orders and ownership/execution skills |
 
+| Native self-training EA | native-ml-mql5, ml-rolling-window-training, ml-feature-engineering, ml-trade-labeling | choose one learner, ml-model-validation, ml-strategy-tester-integration |
+| KNN historical pattern match | ml-knn-pattern-matching, ml-feature-engineering | ml-trade-labeling, ml-rolling-window-training |
+| Online trade-quality filter | ml-logistic-regression, ml-trade-labeling, ml-model-validation | ml-model-drift-retraining, history-deals-orders |
+| Adaptive regime EA | ml-regime-detection, ml-rolling-window-training | ml-decision-forest if supervised, ml-model-validation |
+
+See [native ML workflows](native-ml-workflows.md) for exact routing, temporal contracts and evidence requirements.
+
 ## Required output by workflow
 Audit: findings with file:line, evidence and reproduction. Fix: small diff, regression. Performance: measured hotspot, before/after and unchanged signal trace. Strategy: rule matrix and documented assumptions. Optimization: trial ledger, chronological validation and costs. Parity: first divergence, not just total profit.
 

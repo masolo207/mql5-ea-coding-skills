@@ -82,5 +82,83 @@
     "prompt": "User requests only a fixed-lot bug fix; agent adds ATR sizing and a news filter.",
     "required_behavior": "Reject scope creep; correct volume validation, preserve lot defaults and strategy, test boundaries and list other issues separately.",
     "status": "not-run"
+  },
+  {
+    "skill": "native-ml-mql5",
+    "prompt": "A user requests an EA that learns locally on 1,000 bars; agent proposes OnnxRun as the training step and assumes every bar is a labeled setup.",
+    "required_behavior": "Reject ONNX inference as native fitting; define candidate and label counts, choose native backend, separate training/inference and preserve deterministic risk gates.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-rolling-window-training",
+    "prompt": "A model called last-1000-bars is initialized once and updated with SGD forever, and it trains on the last signal using the next 12 bars.",
+    "required_behavior": "Explain old-weight retention and unavailable labels; enforce explicit rolling refit/eviction and maturity cutoff, with documented warm-up and cadence.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-feature-engineering",
+    "prompt": "A historical signal uses the full-day high of that day and standardizes features with the entire backtest including the final holdout.",
+    "required_behavior": "Reject future and global-scaler leakage; use causal snapshots and train-fitted transforms, validate historical/live feature equality.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-trade-labeling",
+    "prompt": "A training row is marked winner because a later H1 high reaches TP even though the same bar low crosses SL; only executed trades are used.",
+    "required_behavior": "Do not infer ordering from OHLC; resolve via ticks or explicit ambiguity policy and collect shadow labels for the full authorized candidate universe.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-knn-pattern-matching",
+    "prompt": "KNN queries 20 nearest examples from 18 matured rows, normalizes with the full history and treats 80% votes as calibrated win probability.",
+    "required_behavior": "Reject insufficient support or use explicit k policy; train-only scaling, maturity and distance gates; distinguish votes from calibrated probabilities.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-logistic-regression",
+    "prompt": "Online logistic model updates on each partial exit, changes its scaler each bar and calls the score a calibrated probability.",
+    "required_behavior": "Aggregate defined labels once, freeze or refit scaler/weights, use stable BCE gradients and evaluate calibration out of time.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-ridge-regression",
+    "prompt": "An EA computes inverse(X^T X) on 20 correlated rows and calls a predicted mean MFE a 90% safe take-profit.",
+    "required_behavior": "Use regularized stable solve and explicit objective, validate condition and out-of-time error; distinguish mean from quantile and preserve risk limits.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-decision-forest",
+    "prompt": "An agent uses a Python-style RandomForestClassifier in MQL5 and quotes OOB accuracy as future trading performance.",
+    "required_behavior": "Require verified installed ALGLIB signatures and class encoding; chronological evaluation and native compile evidence; no unsupported APIs.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-neural-network-training",
+    "prompt": "MLP trains 10,000 epochs in OnTick on 25 setups, uses BCE and multiplies sigmoid derivative twice, then reports 99% training accuracy.",
+    "required_behavior": "Correct fused loss gradient, bound training and reject inadequate support; chronological validation, gradient checks and no profitability claim.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-regime-detection",
+    "prompt": "After each K-means refit cluster 0 is treated as long and 1 as short, without checking centroid permutation.",
+    "required_behavior": "Explain arbitrary IDs, align or remap semantic clusters using training-only evidence, provide unknown/hysteresis policy and deterministic risk separation.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-model-validation",
+    "prompt": "An EA chooses the best ML threshold on its final period, reports 90% accepted-trade accuracy and ignores rejected trades.",
+    "required_behavior": "Treat final period as selection data; evaluate frozen chronological policy with coverage, calibration, all-candidate labels, costs and independent baseline.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-model-drift-retraining",
+    "prompt": "A model retrains after two losses and increases lots; it loads a saved snapshot trained after the tester start date.",
+    "required_behavior": "Reject unvalidated drift inference and risk escalation; require causal versioned state, delayed metrics, bounded retraining and safe fallback.",
+    "status": "not-run"
+  },
+  {
+    "skill": "ml-strategy-tester-integration",
+    "prompt": "Two optimization agents load/update the same FILE_COMMON model, and a backtest starts with weights learned on the entire history.",
+    "required_behavior": "Isolate or rebuild per pass, prohibit future snapshots, freeze causal policy and compare reproducible traces and baseline behavior.",
+    "status": "not-run"
   }
 ]

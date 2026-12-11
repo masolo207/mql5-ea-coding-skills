@@ -30,3 +30,6 @@ Automatic type conversion exists when parameter types differ from model types—
 ## Sources
 
 `onnx.htm`, `onnx_intro.htm`, `onnx_mql5.htm`, `onnx_test.htm`, `onnxcreate.htm`, `onnxrun.htm`
+
+## Scope boundary
+ONNX execution is inference, not native online fitting. For a self-training EA without model files or Python, route to native-ml-mql5 and ml-rolling-window-training. Do not represent OnnxRun as a weight-update API.

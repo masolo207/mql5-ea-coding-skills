@@ -1,4 +1,4 @@
-# Skill catalog — 45 portable MQL5 agent skills
+# Skill catalog — 58 portable MQL5 agent skills
 
 Start with [workflow routing](../docs/workflows.md). Existing paths are unchanged. Load only relevant skills.
 
@@ -60,3 +60,20 @@ Start with [workflow routing](../docs/workflows.md). Existing paths are unchange
 - [symbol-sessions-margin-tradeperm](symbol-sessions-margin-tradeperm/SKILL.md)
 
 v3 adds engineering workflows; v2 was the 31-skill technical reference collection. See [research map](../docs/research-map.md) and [implementation plan](../docs/implementation-plan.md).
+
+## Native adaptive machine learning (13)
+- [native-ml-mql5](native-ml-mql5/SKILL.md) — Native adaptive ML architecture
+- [ml-rolling-window-training](ml-rolling-window-training/SKILL.md) — Rolling windows and delayed learning
+- [ml-feature-engineering](ml-feature-engineering/SKILL.md) — Point-in-time features and preprocessing
+- [ml-trade-labeling](ml-trade-labeling/SKILL.md) — Trade outcome and shadow labels
+- [ml-knn-pattern-matching](ml-knn-pattern-matching/SKILL.md) — KNN and historical analogs
+- [ml-logistic-regression](ml-logistic-regression/SKILL.md) — Logistic regression and online SGD
+- [ml-ridge-regression](ml-ridge-regression/SKILL.md) — Ridge regression for continuous targets
+- [ml-decision-forest](ml-decision-forest/SKILL.md) — Decision forests with ALGLIB
+- [ml-neural-network-training](ml-neural-network-training/SKILL.md) — Native MLP training
+- [ml-regime-detection](ml-regime-detection/SKILL.md) — Market regimes and clustering
+- [ml-model-validation](ml-model-validation/SKILL.md) — Chronological model validation
+- [ml-model-drift-retraining](ml-model-drift-retraining/SKILL.md) — Drift, lifecycle and recovery
+- [ml-strategy-tester-integration](ml-strategy-tester-integration/SKILL.md) — Native ML in Strategy Tester
+
+See [native ML workflows](../docs/native-ml-workflows.md) for targeted routing. These skills do not require ONNX, Python, DLLs or network access at runtime.
