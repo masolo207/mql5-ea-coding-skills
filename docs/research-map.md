@@ -85,3 +85,85 @@ Primary references: MetaQuotes [AlgoBook](https://www.mql5.com/en/book), [MQL5 R
 - https://www.mql5.com/en/book/intro/errors_debug
 - https://www.mql5.com/en/book/automation/experts
 - https://www.mql5.com/en/docs/runtime/testing
+
+## Native ML extension (v4)
+See [native ML source review](native-ml-source-review.md) for source roles and limits.
+
+### native-ml-mql5
+- https://www.mql5.com/en/docs/matrix/matrix_machine_learning
+- https://www.mql5.com/en/book/common/matrices/matrices_ml
+- https://www.mql5.com/en/code/1146
+- https://www.mql5.com/en/docs/onnx/onnx_intro
+
+### ml-rolling-window-training
+- https://www.mql5.com/en/docs/series/copyrates
+- https://www.mql5.com/en/docs/event_handlers/ontick
+- https://www.mql5.com/en/articles/23172
+- https://www.mql5.com/en/articles/24161
+
+### ml-feature-engineering
+- https://www.mql5.com/en/docs/series/copyrates
+- https://www.mql5.com/en/docs/series/copybuffer
+- https://www.mql5.com/en/docs/series/ibarshift
+- https://www.mql5.com/en/articles/21319
+- https://www.mql5.com/en/articles/23703
+
+### ml-trade-labeling
+- https://www.mql5.com/en/articles/18864
+- https://www.mql5.com/en/docs/series/copyticksrange
+- https://www.mql5.com/en/docs/trading/ordercalcprofit
+- https://www.mql5.com/en/book/automation/tester/tester_ticks
+
+### ml-knn-pattern-matching
+- https://www.mql5.com/en/articles/11678
+- https://www.mql5.com/en/articles/21319
+- https://www.mql5.com/en/code/1146
+- https://www.mql5.com/en/articles/21514
+
+### ml-logistic-regression
+- https://www.mql5.com/en/articles/24146
+- https://www.mql5.com/en/articles/23700
+- https://www.mql5.com/en/docs/matrix/matrix_machine_learning
+- https://www.mql5.com/en/docs/matrix/matrix_machine_learning/matrix_lossgradient
+
+### ml-ridge-regression
+- https://www.mql5.com/en/docs/matrix/matrix_solves
+- https://www.mql5.com/en/docs/matrix/matrix_solves/matrix_lstsq
+- https://www.mql5.com/en/articles/11735
+- https://www.mql5.com/en/book/common/matrices
+
+### ml-decision-forest
+- https://www.mql5.com/en/code/1146
+- https://www.mql5.com/en/articles/23703
+- https://www.mql5.com/en/articles/24161
+- https://www.mql5.com/en/docs/runtime/testing
+
+### ml-neural-network-training
+- https://www.mql5.com/en/neurobook/index
+- https://www.mql5.com/en/docs/matrix/matrix_machine_learning
+- https://www.mql5.com/en/docs/matrix/matrix_machine_learning/matrix_lossgradient
+- https://www.mql5.com/en/articles/23172
+
+### ml-regime-detection
+- https://www.mql5.com/en/articles/11615
+- https://www.mql5.com/en/articles/23703
+- https://www.mql5.com/en/articles/24161
+- https://www.mql5.com/en/code/1146
+
+### ml-model-validation
+- https://www.mql5.com/en/docs/matrix/matrix_machine_learning
+- https://www.mql5.com/en/book/automation/tester/tester_ticks
+- https://escholarship.org/uc/item/4w1110bb
+- https://www.mql5.com/en/articles/23700
+
+### ml-model-drift-retraining
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC11220237/
+- https://www.mql5.com/en/articles/23700
+- https://www.mql5.com/en/articles/24161
+- https://www.mql5.com/en/docs/runtime/testing
+
+### ml-strategy-tester-integration
+- https://www.mql5.com/en/docs/runtime/testing
+- https://www.mql5.com/en/book/automation/tester/tester_ticks
+- https://www.mql5.com/en/docs/event_handlers/ontick
+- https://www.mql5.com/en/book/automation/tester/tester_time

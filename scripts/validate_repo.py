@@ -1,4 +1,4 @@
-"""Validate portable skill layout and authored v3 evaluation coverage (not semantic quality)."""
+"""Validate portable skill layout and authored v3/v4 evaluation coverage (not semantic quality)."""
 import json
 import re
 import sys
@@ -39,8 +39,19 @@ def main():
         path = ROOT / "skills" / str(key) / "SKILL.md"
         if path.is_file() and "## Primary references" not in path.read_text(encoding="utf-8"):
             errors.append(f"{key}: missing references")
-    if len(covered) < 14:
+    required_ml = {"native-ml-mql5", "ml-rolling-window-training", "ml-feature-engineering", "ml-trade-labeling", "ml-knn-pattern-matching", "ml-logistic-regression", "ml-ridge-regression", "ml-decision-forest", "ml-neural-network-training", "ml-regime-detection", "ml-model-validation", "ml-model-drift-retraining", "ml-strategy-tester-integration"}
+    if len(covered - required_ml) < 14:
         errors.append("missing v3 evaluation coverage")
+    if required_ml - covered:
+        errors.append(f"missing native ML cases: {sorted(required_ml - covered)}")
+    for key in sorted(required_ml & ids):
+        raw = (ROOT / "skills" / key / "SKILL.md").read_text(encoding="utf-8")
+        for heading in ("## Acceptance", "## Primary references", "## Adversarial check"):
+            if heading not in raw and not (heading == "## Acceptance" and "## Tests and acceptance" in raw):
+                errors.append(f"{key}: missing {heading}")
+    for c in cases:
+        if c.get("status") not in {"not-run", "pass", "fail"}:
+            errors.append(f"invalid evaluation status: {c.get('skill')}")
     for error in errors:
         print(error, file=sys.stderr)
     print(f"{len(paths)} skills; {len(cases)} authored cases; {len(errors)} errors")

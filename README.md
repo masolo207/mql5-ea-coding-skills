@@ -1,6 +1,6 @@
 # MQL5 EA Engineering Skills
 
-**45 focused Agent Skills for developing, auditing, debugging, optimizing and validating MetaTrader 5 Expert Advisors.** For existing EAs as well as new trading ideas. Not a trading strategy collection, runtime library, or promise of profitability.
+**58 focused Agent Skills for developing, auditing, debugging, optimizing and validating MetaTrader 5 Expert Advisors.** For existing EAs as well as new trading ideas. Not a trading strategy collection, runtime library, or promise of profitability.
 
 ## Start here
 
@@ -11,9 +11,10 @@
 | Speed up tester or live execution | [Performance profiling](skills/ea-performance-profiling/SKILL.md) |
 | Different broker results | [Broker compatibility](skills/broker-feed-compatibility/SKILL.md), [live parity](skills/backtest-live-parity/SKILL.md) |
 | Implement a trading idea faithfully | [Strategy fidelity](skills/strategy-source-fidelity/SKILL.md), [causality](skills/lookahead-bias-prevention/SKILL.md) |
+| Build a self-training EA without Python/ONNX | [Native ML](skills/native-ml-mql5/SKILL.md), [rolling learning](skills/ml-rolling-window-training/SKILL.md), [ML workflows](docs/native-ml-workflows.md) |
 | Optimize parameters robustly | [Overfitting](skills/backtest-overfitting-prevention/SKILL.md), [walk-forward](skills/walk-forward-validation/SKILL.md) |
 
-See [all 45 skills](skills/README.md) and [task workflows](docs/workflows.md). The original 31 technical skills retain their paths.
+See [all 58 skills](skills/README.md) and [task workflows](docs/workflows.md). The original 45 skills retain their paths; v4 adds 13 native ML skills.
 
 ## Install / use
 
